@@ -1,12 +1,14 @@
-name: Release — Verify & Publish GitHub Release
+name: Release — Verify, GitHub Release & npm Publish
 
 on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   release:
@@ -19,6 +21,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
 
       - name: Setup PHP 8.2
         uses: shivammathur/setup-php@v2
@@ -40,6 +43,7 @@ jobs:
         run: node tests/cross-language.mjs
 
       - name: Extract Release Notes from CHANGELOG.md
+        if: startsWith(github.ref, 'refs/tags/v')
         id: notes
         run: |
           TAG="${GITHUB_REF_NAME#v}"
@@ -57,6 +61,7 @@ jobs:
           cat release_notes.md
 
       - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           name: ASDEV Seal ${{ github.ref_name }}
@@ -64,3 +69,23 @@ jobs:
           draft: false
           prerelease: false
           generate_release_notes: true
+
+      - name: Publish @asdev/seal to npmjs.com (if NPM_TOKEN is configured)
+        working-directory: packages/js
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "Skipping npm publish: NPM_TOKEN secret is not configured yet."
+            exit 0
+          fi
+
+          PKG_NAME=$(node -p "require('./package.json').name")
+          PKG_VER=$(node -p "require('./package.json').version")
+
+          if npm view "${PKG_NAME}@${PKG_VER}" version >/dev/null 2>&1; then
+            echo "${PKG_NAME}@${PKG_VER} is already published on npm. Skipping."
+            exit 0
+          fi
+
+          npm publish --access public --provenance
