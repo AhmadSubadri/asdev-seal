@@ -35,7 +35,7 @@ final class AsdevSeal
     {
         $keyId = trim($keyId);
         if (!preg_match(self::KEY_ID_REGEX, $keyId)) {
-            throw new InvalidArgumentException('ASDEV Seal: keyId hanya boleh huruf, angka, "-" atau "_" (maks. 24 karakter).');
+            throw new InvalidArgumentException('ASDEV Seal: keyId must contain only letters, digits, "-" or "_" (max 24 chars).');
         }
 
         $this->activeKeyId = $keyId;
@@ -44,7 +44,7 @@ final class AsdevSeal
 
         foreach ($previousKeys as $kId => $kVal) {
             if (!is_string($kId) || !preg_match(self::KEY_ID_REGEX, $kId)) {
-                throw new InvalidArgumentException("ASDEV Seal: previousKeys keyId tidak valid: \"{$kId}\".");
+                throw new InvalidArgumentException("ASDEV Seal: Invalid previousKeys keyId: \"{$kId}\".");
             }
             if (!isset($this->keyRing[$kId])) {
                 $this->keyRing[$kId] = self::parseMasterKey($kVal);
@@ -91,7 +91,7 @@ final class AsdevSeal
         if ($raw === false || strlen($raw) !== 32) {
             $len = $raw === false ? 0 : strlen($raw);
             throw new InvalidArgumentException(
-                "ASDEV Seal: Master key wajib tepat 32 byte (256-bit), ditemukan {$len} byte. Gunakan AsdevSeal::generateKey()."
+                "ASDEV Seal: Master key must be exactly 32 bytes (256-bit), received {$len} bytes. Use AsdevSeal::generateKey()."
             );
         }
 
@@ -133,7 +133,7 @@ final class AsdevSeal
     public static function hashSecret(string $secret, int $iterations = self::DEFAULT_PBKDF2_ITERATIONS): string
     {
         if ($secret === '') {
-            throw new InvalidArgumentException('ASDEV Seal: Secret tidak boleh kosong.');
+            throw new InvalidArgumentException('ASDEV Seal: Secret must not be empty.');
         }
         $safeIter = max(100000, $iterations);
         $salt = random_bytes(16);
@@ -194,7 +194,7 @@ final class AsdevSeal
 
         $envelope = json_encode(['p' => $plaintext, 'e' => $exp], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         if ($envelope === false) {
-            throw new RuntimeException('ASDEV Seal: Gagal menyusun envelope JSON.');
+            throw new RuntimeException('ASDEV Seal: Failed to encode JSON envelope.');
         }
 
         $tag = '';
@@ -210,7 +210,7 @@ final class AsdevSeal
         );
 
         if ($ciphertext === false || strlen($tag) !== 16) {
-            throw new RuntimeException('ASDEV Seal: Enkripsi AES-256-GCM gagal.');
+            throw new RuntimeException('ASDEV Seal: AES-256-GCM encryption failed.');
         }
 
         return implode('.', [
@@ -229,7 +229,7 @@ final class AsdevSeal
     public function unseal(string $token, string $context = ''): string
     {
         if (!self::isSealed($token)) {
-            throw new InvalidArgumentException('ASDEV Seal: Format token tidak valid.');
+            throw new InvalidArgumentException('ASDEV Seal: Invalid sealed token format.');
         }
 
         $parts = explode('.', $token);
@@ -240,7 +240,7 @@ final class AsdevSeal
         $ctB64 = $parts[6];
 
         if (!isset($this->keyRing[$keyId])) {
-            throw new RuntimeException("ASDEV Seal: Master key untuk keyId \"{$keyId}\" tidak ditemukan di keyRing.");
+            throw new RuntimeException("ASDEV Seal: Master key for keyId \"{$keyId}\" not found in keyRing.");
         }
 
         $salt = self::fromBase64Url($saltB64);
@@ -249,7 +249,7 @@ final class AsdevSeal
         $ciphertext = self::fromBase64Url($ctB64);
 
         if ($salt === false || $iv === false || $tag === false || $ciphertext === false || strlen($salt) !== 16 || strlen($iv) !== 12 || strlen($tag) !== 16) {
-            throw new InvalidArgumentException('ASDEV Seal: Struktur kriptografi token rusak atau tidak lengkap.');
+            throw new InvalidArgumentException('ASDEV Seal: Malformed cryptographic token structure.');
         }
 
         $encKey = $this->deriveEncKey($this->keyRing[$keyId], $salt, $keyId);
@@ -266,16 +266,16 @@ final class AsdevSeal
         );
 
         if ($decrypted === false) {
-            throw new RuntimeException('ASDEV Seal: Dekripsi gagal (kunci salah, context tidak cocok, atau token telah dimodifikasi).');
+            throw new RuntimeException('ASDEV Seal: Decryption failed (invalid key, mismatched context, or tampered token).');
         }
 
         $parsed = json_decode($decrypted, true);
         if (!is_array($parsed) || !isset($parsed['p']) || !is_string($parsed['p'])) {
-            throw new RuntimeException('ASDEV Seal: Envelope payload tidak valid.');
+            throw new RuntimeException('ASDEV Seal: Invalid envelope payload.');
         }
 
         if (isset($parsed['e']) && is_int($parsed['e']) && time() > $parsed['e']) {
-            throw new RuntimeException('ASDEV Seal: Token telah kedaluwarsa (expired).');
+            throw new RuntimeException('ASDEV Seal: Token has expired.');
         }
 
         return $parsed['p'];
@@ -285,7 +285,7 @@ final class AsdevSeal
     {
         $encoded = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         if ($encoded === false) {
-            throw new InvalidArgumentException('ASDEV Seal: Gagal encode data ke JSON.');
+            throw new InvalidArgumentException('ASDEV Seal: Failed to encode data to JSON.');
         }
         return $this->seal($encoded, $context, $ttlSeconds);
     }

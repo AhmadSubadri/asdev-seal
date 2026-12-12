@@ -32,16 +32,16 @@ assert.equal(sealV1.unseal(tokenA, { context }), plaintext);
 // 2. Context binding (AAD) prevents cross-context replay
 assert.throws(
   () => sealV1.unseal(tokenA, { context: 'residents.nik:desa_02' }),
-  /Dekripsi gagal/,
+  /Decryption failed/,
   'Wrong context MUST fail decryption'
 );
 
 // 3. Tamper detection (flipping 1 char in ciphertext or header fails)
 const tampered = tokenA.slice(0, -2) + (tokenA.endsWith('A') ? 'B' : 'A');
-assert.throws(() => sealV1.unseal(tampered, { context }), /Dekripsi gagal/);
+assert.throws(() => sealV1.unseal(tampered, { context }), /Decryption failed/);
 
 // 4. Reject weak/short master key
-assert.throws(() => createAsdevSeal({ key: 'rahasia123' }), /wajib tepat 32 byte/);
+assert.throws(() => createAsdevSeal({ key: 'rahasia123' }), /must be exactly 32 bytes/);
 
 // 5. JSON & Blind Index & One-way secret hash
 const jsonToken = sealV1.sealJson({ nik: plaintext, role: 'warga' }, { context: 'user.meta' });

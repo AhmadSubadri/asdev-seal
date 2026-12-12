@@ -98,12 +98,12 @@ export function parseMasterKey(input: string | Buffer): Buffer {
       raw = fromBase64Url(trimmed);
     }
   } else {
-    throw new Error('ASDEV Seal: Master key harus berupa string atau Buffer.');
+    throw new Error('ASDEV Seal: Master key must be a string or Buffer.');
   }
 
   if (raw.length !== 32) {
     throw new Error(
-      `ASDEV Seal: Master key wajib tepat 32 byte (256-bit), ditemukan ${raw.length} byte. Gunakan generateKey() untuk membuat key yang aman.`
+      `ASDEV Seal: Master key must be exactly 32 bytes (256-bit), received ${raw.length} bytes. Use generateKey() to create a secure key.`
     );
   }
   return raw;
@@ -131,7 +131,7 @@ export function inspectToken(token: string): TokenInspection {
  */
 export function hashSecret(secret: string, iterations = DEFAULT_PBKDF2_ITERATIONS): string {
   if (typeof secret !== 'string' || secret.length === 0) {
-    throw new Error('ASDEV Seal: Secret tidak boleh kosong.');
+    throw new Error('ASDEV Seal: Secret must not be empty.');
   }
   const safeIter = Math.max(100_000, Math.floor(iterations));
   const salt = randomBytes(16);
@@ -167,7 +167,7 @@ export function verifySecret(secret: string, hashed: string): boolean {
 export function createAsdevSeal(config: AsdevSealConfig): AsdevSealInstance {
   const activeKeyId = (config.keyId || 'k1').trim();
   if (!KEY_ID_REGEX.test(activeKeyId)) {
-    throw new Error('ASDEV Seal: keyId hanya boleh huruf, angka, "-" atau "_" (maks. 24 karakter).');
+    throw new Error('ASDEV Seal: keyId must contain only letters, digits, "-" or "_" (max 24 chars).');
   }
 
   const keyRing = new Map<string, Buffer>();
@@ -176,7 +176,7 @@ export function createAsdevSeal(config: AsdevSealConfig): AsdevSealInstance {
   if (config.previousKeys) {
     for (const [kId, kVal] of Object.entries(config.previousKeys)) {
       if (!KEY_ID_REGEX.test(kId)) {
-        throw new Error(`ASDEV Seal: previousKeys keyId tidak valid: "${kId}".`);
+        throw new Error(`ASDEV Seal: Invalid previousKeys keyId: "${kId}".`);
       }
       if (!keyRing.has(kId)) {
         keyRing.set(kId, parseMasterKey(kVal));
@@ -204,7 +204,7 @@ export function createAsdevSeal(config: AsdevSealConfig): AsdevSealInstance {
 
   function seal(plaintext: string, options: SealOptions = {}): string {
     if (typeof plaintext !== 'string') {
-      throw new Error('ASDEV Seal: Plaintext harus berupa string.');
+      throw new Error('ASDEV Seal: Plaintext must be a string.');
     }
     const context = options.context ?? '';
     const exp =
@@ -237,7 +237,7 @@ export function createAsdevSeal(config: AsdevSealConfig): AsdevSealInstance {
 
   function unseal(token: string, options: UnsealOptions = {}): string {
     if (!isSealed(token)) {
-      throw new Error('ASDEV Seal: Format token tidak valid.');
+      throw new Error('ASDEV Seal: Invalid sealed token format.');
     }
     const parts = token.split('.');
     const keyId = parts[2];
@@ -248,7 +248,7 @@ export function createAsdevSeal(config: AsdevSealConfig): AsdevSealInstance {
 
     const masterKey = keyRing.get(keyId);
     if (!masterKey) {
-      throw new Error(`ASDEV Seal: Master key untuk keyId "${keyId}" tidak ditemukan di keyRing.`);
+      throw new Error(`ASDEV Seal: Master key for keyId "${keyId}" not found in keyRing.`);
     }
 
     const salt = fromBase64Url(saltB64);
@@ -257,7 +257,7 @@ export function createAsdevSeal(config: AsdevSealConfig): AsdevSealInstance {
     const ciphertext = fromBase64Url(ctB64);
 
     if (salt.length !== 16 || iv.length !== 12 || tag.length !== 16) {
-      throw new Error('ASDEV Seal: Struktur kriptografi token rusak atau tidak lengkap.');
+      throw new Error('ASDEV Seal: Malformed cryptographic token structure.');
     }
 
     const context = options.context ?? '';
@@ -272,15 +272,15 @@ export function createAsdevSeal(config: AsdevSealConfig): AsdevSealInstance {
     try {
       decrypted = Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString('utf8');
     } catch {
-      throw new Error('ASDEV Seal: Dekripsi gagal (kunci salah, context tidak cocok, atau token telah dimodifikasi).');
+      throw new Error('ASDEV Seal: Decryption failed (invalid key, mismatched context, or tampered token).');
     }
 
     const parsed = JSON.parse(decrypted) as { p?: unknown; e?: number | null };
     if (typeof parsed.p !== 'string') {
-      throw new Error('ASDEV Seal: Envelope payload tidak valid.');
+      throw new Error('ASDEV Seal: Invalid envelope payload.');
     }
     if (typeof parsed.e === 'number' && Math.floor(Date.now() / 1000) > parsed.e) {
-      throw new Error('ASDEV Seal: Token telah kedaluwarsa (expired).');
+      throw new Error('ASDEV Seal: Token has expired.');
     }
 
     return parsed.p;
@@ -296,7 +296,7 @@ export function createAsdevSeal(config: AsdevSealConfig): AsdevSealInstance {
 
   function blindIndex(value: string, options: BlindIndexOptions = {}): string {
     if (typeof value !== 'string') {
-      throw new Error('ASDEV Seal: Nilai blindIndex harus berupa string.');
+      throw new Error('ASDEV Seal: blindIndex value must be a string.');
     }
     const context = options.context ?? 'default';
     const normalize = options.normalize ?? true;

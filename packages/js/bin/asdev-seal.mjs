@@ -9,7 +9,7 @@ if (cmd === 'keygen') {
     .replace(/\+/g, '-')
     .replace(/\//g, '_')
     .replace(/=+$/g, '')}`;
-  console.log('\nASDEV Seal 256-bit Master Key (simpan rahasia di .env):');
+  console.log('\nASDEV Seal 256-bit Master Key (store securely in your server .env):');
   console.log(`ASDEV_SEAL_KEY=${key}\n`);
   process.exit(0);
 }

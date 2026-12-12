@@ -1,0 +1,66 @@
+name: Release — Verify & Publish GitHub Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: openssl, mbstring
+          coverage: none
+
+      - name: Build @asdev/seal (TypeScript)
+        working-directory: packages/js
+        run: |
+          npm install
+          npm run build
+
+      - name: Lint asdev/seal (PHP)
+        run: php -l packages/php/src/AsdevSeal.php
+
+      - name: Run Cross-Language Tests (Node.js <-> PHP)
+        run: node tests/cross-language.mjs
+
+      - name: Extract Release Notes from CHANGELOG.md
+        id: notes
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          awk -v ver="$TAG" '
+            /^## \[/ {
+              if (found) exit
+              if (index($0, "## [" ver "]") == 1) { found = 1; next }
+            }
+            found { print }
+          ' CHANGELOG.md > release_notes.md
+
+          if [ ! -s release_notes.md ]; then
+            echo "Release ${GITHUB_REF_NAME} of ASDEV Seal (@asdev/seal & asdev/seal)." > release_notes.md
+          fi
+          cat release_notes.md
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ASDEV Seal ${{ github.ref_name }}
+          body_path: release_notes.md
+          draft: false
+          prerelease: false
+          generate_release_notes: true
