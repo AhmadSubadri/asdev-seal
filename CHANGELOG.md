@@ -4,6 +4,18 @@ All notable changes to **ASDEV Seal** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.1.2] - 2026-12-12
+
+### Changed
+- **npm Package Name:** Renamed the JavaScript/TypeScript package from `@asdev/seal` to unscoped `asdev-seal` (`npm install asdev-seal`) for a shorter, consistent name across npmjs, crates.io, PyPI, and GitHub.
+
+### Fixed
+- **PHP Quick Start Example:** Updated `AsdevSeal::create()` in `README.md` to use named parameters (`key:`, `keyId:`, `previousKeys:`) matching the PHP 8.1+ signature.
+
+### Improved
+- Hardened `.gitignore` to block local `.npmrc`, passkey, and recovery code files.
+- Added `SPEC.md` and `CHANGELOG.md` reference links in `packages/go/README.md`.
+
 ## [1.1.1] - 2026-12-12
 
 ### Fixed
