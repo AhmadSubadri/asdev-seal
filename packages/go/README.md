@@ -4,6 +4,8 @@ Zero-dependency, zero-knowledge authenticated encryption (`HKDF-SHA256` + `AES-2
 
 100% wire-compatible (`asdev.v1` & `asdev.h1`) with `@asdev/seal` (JS/TS), `asdev/seal` (PHP), Rust, and Python.
 
+See [SPEC.md](../../SPEC.md) for the protocol specification and [CHANGELOG.md](../../CHANGELOG.md) for version history.
+
 ## Installation
 
 ```bash

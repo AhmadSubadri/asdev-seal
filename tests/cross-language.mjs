@@ -1,3 +1,5 @@
+// Cross-language wire-compatibility test suite for ASDEV Seal (Node.js <-> PHP <-> Python <-> Go <-> Rust).
+// Set REQUIRE_ALL_LANGS=1 in CI to enforce all 5 runtimes.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import path from 'node:path';
