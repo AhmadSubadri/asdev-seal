@@ -126,7 +126,7 @@ export function inspectToken(token: string): TokenInspection {
 }
 
 /**
- * One-way secret hashing (PBKDF2-HMAC-SHA512, 600,000 iterations — OWASP standard).
+ * One-way secret hashing (PBKDF2-HMAC-SHA512, 600,000 iterations - OWASP standard).
  * Cannot be decrypted by anyone, including the key owner.
  */
 export function hashSecret(secret: string, iterations = DEFAULT_PBKDF2_ITERATIONS): string {

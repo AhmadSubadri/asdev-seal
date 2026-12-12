@@ -1,4 +1,4 @@
-name: CI — Build & Cross-Language Crypto Tests
+name: CI - Build & Cross-Language Crypto Tests
 
 on:
   push:

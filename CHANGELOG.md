@@ -7,7 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [1.0.0] - 2026-12-12
 
 ### Highlights
-Initial public release of **ASDEV Seal** — a zero-dependency, zero-knowledge application-level encryption and searchable blind-indexing SDK with 100% wire compatibility between JavaScript/TypeScript and PHP.
+Initial public release of **ASDEV Seal** - a zero-dependency, zero-knowledge application-level encryption and searchable blind-indexing SDK with 100% wire compatibility between JavaScript/TypeScript and PHP.
 
 ### Added
 - **Protocol Specification (`asdev.v1` & `asdev.h1`):**

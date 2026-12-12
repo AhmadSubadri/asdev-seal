@@ -8,7 +8,7 @@ use InvalidArgumentException;
 use RuntimeException;
 
 /**
- * ASDEV Seal (asdev.v1) — Zero-Knowledge, Zero-Dependency Encryption & UU PDP Blind Index SDK.
+ * ASDEV Seal (asdev.v1) - Zero-Knowledge, Zero-Dependency Encryption & UU PDP Blind Index SDK.
  *
  * 100% wire-compatible with `@asdev/seal` (JavaScript / TypeScript / Node.js).
  */
@@ -127,7 +127,7 @@ final class AsdevSeal
     }
 
     /**
-     * One-way secret hashing (PBKDF2-HMAC-SHA512, 600,000 iterations — OWASP standard).
+     * One-way secret hashing (PBKDF2-HMAC-SHA512, 600,000 iterations - OWASP standard).
      * 100% compatible with `@asdev/seal` hashSecret() / verifySecret().
      */
     public static function hashSecret(string $secret, int $iterations = self::DEFAULT_PBKDF2_ITERATIONS): string

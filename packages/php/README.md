@@ -2,14 +2,14 @@
 
 **Zero-Knowledge, Zero-Dependency Application-Level Encryption, UU PDP Searchable Blind Indexing, & One-Way Secret Hashing by [ASDEV](https://as-dev.my.id).**
 
-- **0 Dependencies (~6 KB)** — uses native `node:crypto` (JS/TS) and native `openssl` + `hash_hkdf` (PHP 8.1+).
-- **100% Cross-Language Wire-Compatible (`asdev.v1`)** — seal in **Laravel/PHP**, unseal in **Next.js/Node.js** (and vice versa) with identical blind indexes.
+- **0 Dependencies (~6 KB)** - uses native `node:crypto` (JS/TS) and native `openssl` + `hash_hkdf` (PHP 8.1+).
+- **100% Cross-Language Wire-Compatible (`asdev.v1`)** - seal in **Laravel/PHP**, unseal in **Next.js/Node.js** (and vice versa) with identical blind indexes.
 - **Enterprise Cryptography:** `HKDF-SHA256` per-record key derivation + `AES-256-GCM` with `AAD` Context Binding + `HMAC-SHA256` Blind Index + `PBKDF2-HMAC-SHA512` (`600,000` iter) one-way secret hashing.
 - **True Zero-Knowledge:** Runs 100% locally in your own app. Even ASDEV cannot decrypt your data.
 
 ---
 
-## Quick Start — JavaScript / TypeScript (`@asdev/seal`)
+## Quick Start - JavaScript / TypeScript (`@asdev/seal`)
 
 ```bash
 # Generate a 256-bit Master Key (store safely in .env)
@@ -42,7 +42,7 @@ const ok = verifySecret('super-secret-password', hashed); // true
 
 ---
 
-## Quick Start — PHP / Laravel (`asdev/seal`)
+## Quick Start - PHP / Laravel (`asdev/seal`)
 
 ```php
 use Asdev\Seal\AsdevSeal;
@@ -65,4 +65,4 @@ $ok     = AsdevSeal::verifySecret('super-secret-password', $hashed);
 ---
 
 ## License
-MIT © 2026 [ASDEV (Ahmad Subadri)](https://as-dev.my.id) — `ahmadsubadri953@gmail.com`
+MIT © 2026 [ASDEV (Ahmad Subadri)](https://as-dev.my.id) - `ahmadsubadri953@gmail.com`

@@ -16,7 +16,7 @@ If you discover a security vulnerability, cryptographic flaw, or potential weakn
 2. Send a private report to **`ahmadsubadri953@gmail.com`** with the subject line: `[SECURITY] asdev-seal: <short summary>`.
 3. Include reproduction steps, runtime versions (Node.js / PHP), and potential impact.
 
-We will acknowledge and respond within **1–3 business days** and coordinate a timely patch and advisory.
+We will acknowledge and respond within **1-3 business days** and coordinate a timely patch and advisory.
 
 ## Security Best Practices
 

@@ -1,4 +1,4 @@
-name: Release — Verify, GitHub Release & npm Publish
+name: Release - Verify, GitHub Release & npm Publish
 
 on:
   push:

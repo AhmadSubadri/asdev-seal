@@ -80,7 +80,7 @@ For passwords, PINs, and API keys that MUST NEVER be decrypted by anyone (includ
 asdev.h1.<iterations>.<salt>.<hash>
 ```
 
-- Uses **PBKDF2-HMAC-SHA512** (600,000 iterations by default, OWASP 2024/2025 standard — natively supported in both Node.js `crypto.pbkdf2Sync` and PHP `hash_pbkdf2` with zero extensions/dependencies!).
+- Uses **PBKDF2-HMAC-SHA512** (600,000 iterations by default, OWASP 2024/2025 standard - natively supported in both Node.js `crypto.pbkdf2Sync` and PHP `hash_pbkdf2` with zero extensions/dependencies!).
 - `salt`: 16 random bytes (Base64URL).
 - `hash`: 32 derived bytes (Base64URL).
 - Verification MUST use constant-time comparison (`timingSafeEqual` / `hash_equals`).
