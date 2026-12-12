@@ -1,4 +1,4 @@
-# `@asdev/seal` & `asdev/seal`
+# `asdev-seal` & `asdev/seal`
 
 **Zero-Knowledge, Zero-Dependency Application-Level Encryption, UU PDP Searchable Blind Indexing, & One-Way Secret Hashing by [ASDEV](https://as-dev.my.id).**
 
@@ -9,7 +9,7 @@
 
 ---
 
-## Quick Start - JavaScript / TypeScript (`@asdev/seal`)
+## Quick Start - JavaScript / TypeScript (`asdev-seal`)
 
 ```bash
 # Generate a 256-bit Master Key (store safely in .env)
@@ -17,7 +17,7 @@ npx asdev-seal keygen
 ```
 
 ```ts
-import { createAsdevSeal, hashSecret, verifySecret } from '@asdev/seal';
+import { createAsdevSeal, hashSecret, verifySecret } from 'asdev-seal';
 
 const seal = createAsdevSeal({
   key: process.env.ASDEV_SEAL_KEY!,

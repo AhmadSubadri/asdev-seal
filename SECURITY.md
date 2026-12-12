@@ -10,7 +10,7 @@
 
 Cryptographic integrity is the top priority of **ASDEV Seal**.
 
-If you discover a security vulnerability, cryptographic flaw, or potential weakness in `@asdev/seal` (JavaScript/TypeScript) or `asdev/seal` (PHP):
+If you discover a security vulnerability, cryptographic flaw, or potential weakness in `asdev-seal` (JavaScript/TypeScript) or `asdev/seal` (PHP):
 
 1. **Please do not** disclose it publicly in GitHub Issues before it has been addressed.
 2. Send a private report to **`ahmadsubadri953@gmail.com`** with the subject line: `[SECURITY] asdev-seal: <short summary>`.

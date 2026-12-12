@@ -46,7 +46,7 @@ jobs:
       - name: Setup Rust stable
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Build @asdev/seal (TypeScript)
+      - name: Build asdev-seal (TypeScript)
         working-directory: packages/js
         run: |
           npm install
@@ -96,7 +96,7 @@ jobs:
           prerelease: false
           generate_release_notes: true
 
-      - name: Publish @asdev/seal to npmjs.com (if NPM_TOKEN is configured)
+      - name: Publish asdev-seal to npmjs.com (if NPM_TOKEN is configured)
         working-directory: packages/js
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

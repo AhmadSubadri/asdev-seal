@@ -41,7 +41,7 @@ jobs:
       - name: Setup Rust stable
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Build @asdev/seal (TypeScript)
+      - name: Build asdev-seal (TypeScript)
         working-directory: packages/js
         run: |
           npm install

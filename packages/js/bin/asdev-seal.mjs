@@ -15,7 +15,7 @@ if (cmd === 'keygen') {
 }
 
 console.log(`
-@asdev/seal CLI
+asdev-seal CLI
 Usage:
   asdev-seal keygen   Generate a cryptographically secure 256-bit Master Key
 `);

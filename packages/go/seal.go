@@ -2,7 +2,7 @@
 // zero-knowledge, zero-dependency authenticated encryption (HKDF-SHA256 + AES-256-GCM + AAD),
 // searchable blind indexing (UU PDP / GDPR ready), and one-way secret hashing.
 //
-// 100% wire-compatible with @asdev/seal (JS/TS), asdev/seal (PHP), Rust, and Python.
+// 100% wire-compatible with asdev-seal (JS/TS), asdev/seal (PHP), Rust, and Python.
 package seal
 
 import (

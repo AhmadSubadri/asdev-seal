@@ -16,7 +16,7 @@ See [SPEC.md](./SPEC.md) for the cryptographic protocol specification, [CHANGELO
 | Language | Directory | Package / Install | Dependencies |
 | :--- | :--- | :--- | :--- |
 | **PHP 8.1+** | `packages/php` | `composer require asdev/seal` | 0 (native `openssl`, `hash`) |
-| **JavaScript / TypeScript** | `packages/js` | `npm install @asdev/seal` | 0 (native `node:crypto`) |
+| **JavaScript / TypeScript** | `packages/js` | `npm install asdev-seal` | 0 (native `node:crypto`) |
 | **Rust** | `packages/rust` | `cargo add asdev-seal` | RustCrypto + `zeroize` |
 | **Go 1.21+** | `packages/go` | `go get github.com/AhmadSubadri/asdev-seal/packages/go` | 0 (Go stdlib only) |
 | **Python 3.9+** | `packages/python` | `pip install asdev-seal` | `cryptography` (PyCA) |
@@ -47,7 +47,7 @@ $hashed = AsdevSeal::hashSecret('super-secret-password');
 $ok = AsdevSeal::verifySecret('super-secret-password', $hashed);
 ```
 
-## Quick Start - JavaScript / TypeScript (`@asdev/seal`)
+## Quick Start - JavaScript / TypeScript (`asdev-seal`)
 
 ```bash
 # Generate a 256-bit Master Key (store safely in .env)
@@ -55,7 +55,7 @@ npx asdev-seal keygen
 ```
 
 ```ts
-import { createAsdevSeal, hashSecret, verifySecret } from '@asdev/seal';
+import { createAsdevSeal, hashSecret, verifySecret } from 'asdev-seal';
 
 const seal = createAsdevSeal({
   key: process.env.ASDEV_SEAL_KEY!,

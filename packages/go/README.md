@@ -2,7 +2,7 @@
 
 Zero-dependency, zero-knowledge authenticated encryption (`HKDF-SHA256` + `AES-256-GCM` + AAD), UU PDP / GDPR searchable blind indexing, and one-way secret hashing using only the Go standard library.
 
-100% wire-compatible (`asdev.v1` & `asdev.h1`) with `@asdev/seal` (JS/TS), `asdev/seal` (PHP), Rust, and Python.
+100% wire-compatible (`asdev.v1` & `asdev.h1`) with `asdev-seal` (JS/TS), `asdev/seal` (PHP), Rust, and Python.
 
 See [SPEC.md](../../SPEC.md) for the protocol specification and [CHANGELOG.md](../../CHANGELOG.md) for version history.
 

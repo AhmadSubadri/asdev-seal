@@ -2,7 +2,7 @@
 
 Zero-knowledge authenticated encryption (`HKDF-SHA256` + `AES-256-GCM` + AAD), UU PDP / GDPR searchable blind indexing, and one-way secret hashing for Python 3.9+ (FastAPI, Django, Flask, AI/ML backends).
 
-100% wire-compatible (`asdev.v1` & `asdev.h1`) with `@asdev/seal` (JS/TS), `asdev/seal` (PHP), Rust, and Go.
+100% wire-compatible (`asdev.v1` & `asdev.h1`) with `asdev-seal` (JS/TS), `asdev/seal` (PHP), Rust, and Go.
 
 ## Installation
 

@@ -2,7 +2,7 @@
 //!
 //! Zero-knowledge, cross-language authenticated encryption (HKDF-SHA256 + AES-256-GCM + AAD),
 //! searchable blind indexing (UU PDP / GDPR ready), and one-way secret hashing.
-//! 100% wire-compatible with `@asdev/seal` (JS/TS), `asdev/seal` (PHP), Go, and Python.
+//! 100% wire-compatible with `asdev-seal` (JS/TS), `asdev/seal` (PHP), Go, and Python.
 
 use aes_gcm::aead::{Aead, KeyInit, Payload};
 use aes_gcm::{Aes256Gcm, Nonce};

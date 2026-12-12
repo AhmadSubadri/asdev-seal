@@ -2,7 +2,7 @@
 
 Zero-knowledge authenticated encryption (`HKDF-SHA256` + `AES-256-GCM` + AAD), UU PDP / GDPR searchable blind indexing, and one-way secret hashing with automatic RAM zeroization (`zeroize`).
 
-100% wire-compatible (`asdev.v1` & `asdev.h1`) with `@asdev/seal` (JS/TS), `asdev/seal` (PHP), Go, and Python.
+100% wire-compatible (`asdev.v1` & `asdev.h1`) with `asdev-seal` (JS/TS), `asdev/seal` (PHP), Go, and Python.
 
 ## Installation
 

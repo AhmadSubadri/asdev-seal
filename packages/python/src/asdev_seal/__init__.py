@@ -3,7 +3,7 @@ ASDEV Seal (asdev.v1 & asdev.h1) - Python SDK
 
 Zero-knowledge authenticated encryption (HKDF-SHA256 + AES-256-GCM + AAD),
 UU PDP / GDPR searchable blind indexing, and one-way secret hashing.
-100% wire-compatible with @asdev/seal (JS/TS), asdev/seal (PHP), Rust, and Go.
+100% wire-compatible with asdev-seal (JS/TS), asdev/seal (PHP), Rust, and Go.
 """
 
 from __future__ import annotations
