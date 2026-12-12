@@ -323,7 +323,7 @@ impl AsdevSeal {
         })
         .map_err(|e| SealError::InvalidPayload(e.to_string()))?;
 
-        let cipher = Aes256Gcm::new_from_slice(&enc_key[..])
+        let cipher = <Aes256Gcm as KeyInit>::new_from_slice(&enc_key[..])
             .map_err(|_| SealError::InvalidKey("Failed to initialize AES-256-GCM.".into()))?;
         let nonce = Nonce::from_slice(&iv);
 
@@ -398,7 +398,7 @@ impl AsdevSeal {
         combined.extend_from_slice(&ciphertext);
         combined.extend_from_slice(&tag);
 
-        let cipher = Aes256Gcm::new_from_slice(&enc_key[..])
+        let cipher = <Aes256Gcm as KeyInit>::new_from_slice(&enc_key[..])
             .map_err(|_| SealError::DecryptionFailed)?;
         let nonce = Nonce::from_slice(&iv);
 
@@ -439,7 +439,7 @@ impl AsdevSeal {
             .expect("active key must exist");
         let idx_key = Self::derive_index_key(active_key, options.context);
 
-        let mut mac = HmacSha256::new_from_slice(&idx_key[..])
+        let mut mac = <HmacSha256 as Mac>::new_from_slice(&idx_key[..])
             .expect("HMAC accepts any key length");
         mac.update(prepared.as_bytes());
         let hex_digest = hex::encode(mac.finalize().into_bytes());
