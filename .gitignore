@@ -1,5 +1,10 @@
 node_modules/
 vendor/
+target/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
 .DS_Store
 *.log
 .env
@@ -7,3 +12,4 @@ vendor/
 packages/js/dist/
 packages/js/package-lock.json
 composer.lock
+Cargo.lock

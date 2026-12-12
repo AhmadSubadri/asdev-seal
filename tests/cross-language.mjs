@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -12,6 +12,13 @@ import {
 } from '../packages/js/dist/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(__dirname, '..');
+const requireAll = process.env.REQUIRE_ALL_LANGS === '1';
+
+function hasBinary(cmd, args = ['--version']) {
+  const res = spawnSync(cmd, args, { stdio: 'ignore' });
+  return res.status === 0;
+}
 
 const key1 = generateKey();
 const key2 = generateKey();
@@ -50,7 +57,9 @@ const nodeHash = hashSecret(secret, 100_000);
 assert.equal(verifySecret(secret, nodeHash), true);
 assert.equal(verifySecret('wrong-password', nodeHash), false);
 
-// 6. Cross-Language Verification: Node.js <-> PHP 8.2
+const verifiedLanguages = ['Node.js'];
+
+// 6. Cross-Language Verification: Node.js <-> PHP
 const phpScript = path.join(__dirname, 'cross-language.php');
 const phpOut = execFileSync('php', [phpScript], {
   input: JSON.stringify({
@@ -65,26 +74,84 @@ const phpOut = execFileSync('php', [phpScript], {
   }),
   encoding: 'utf8',
 });
-
 const phpRes = JSON.parse(phpOut);
 assert.equal(phpRes.ok, true);
-
-// Node.js unseals token sealed by PHP
 assert.equal(sealV1.unseal(phpRes.phpToken, { context }), plaintext, 'Node MUST unseal PHP token');
-
-// Blind index in Node.js === Blind index in PHP (byte-for-byte identical)
-assert.equal(phpRes.phpBlindIndex, nodeBlindIndex, 'Blind index MUST match identically between Node & PHP');
-
-// Node.js verifies one-way hash created by PHP
+assert.equal(phpRes.phpBlindIndex, nodeBlindIndex, 'Blind index MUST match between Node & PHP');
 assert.equal(verifySecret(secret, phpRes.phpHash), true, 'Node MUST verify PHP hashSecret');
 
-// Node.js unseals token rotated by PHP from k1 -> k2
 const sealV2 = createAsdevSeal({ key: key2, keyId: 'k2', previousKeys: { k1: key1 } });
 assert.equal(sealV2.needsRotation(tokenA), true);
 assert.equal(sealV2.needsRotation(phpRes.phpRotated), false);
 assert.equal(sealV2.unseal(phpRes.phpRotated, { context }), plaintext);
+verifiedLanguages.push('PHP');
 
-// 7. Speed benchmark (1,000 seal + unseal ops)
+const sharedPayload = JSON.stringify({
+  key: key1,
+  keyId: 'k1',
+  plaintext,
+  context,
+  nodeToken: tokenA,
+  nodeBlindIndex,
+  nodeSecretHash: nodeHash,
+  secret,
+});
+
+// 7. Cross-Language Verification: Node.js <-> Python
+const pyCmd = hasBinary('python3') ? 'python3' : hasBinary('python') ? 'python' : null;
+if (pyCmd) {
+  const pyOut = execFileSync(pyCmd, [path.join(__dirname, 'cross-language.py')], {
+    input: sharedPayload,
+    encoding: 'utf8',
+  });
+  const pyRes = JSON.parse(pyOut);
+  assert.equal(pyRes.pyUnsealedNode, plaintext, 'Python MUST unseal Node token');
+  assert.equal(sealV1.unseal(pyRes.pyToken, { context }), plaintext, 'Node MUST unseal Python token');
+  assert.equal(pyRes.blindIndexMatch, true, 'Blind index MUST match between Node & Python');
+  assert.equal(pyRes.pyVerifiedNodeHash, true, 'Python MUST verify Node hashSecret');
+  assert.equal(verifySecret(secret, pyRes.pySecretHash), true, 'Node MUST verify Python hashSecret');
+  verifiedLanguages.push('Python');
+} else if (requireAll) {
+  throw new Error('Python runtime is required in CI (REQUIRE_ALL_LANGS=1).');
+}
+
+// 8. Cross-Language Verification: Node.js <-> Go
+if (hasBinary('go', ['version'])) {
+  const goOut = execFileSync('go', ['run', './cmd/cross_test'], {
+    cwd: path.join(repoRoot, 'packages', 'go'),
+    input: sharedPayload,
+    encoding: 'utf8',
+  });
+  const goRes = JSON.parse(goOut);
+  assert.equal(goRes.goUnsealedNode, plaintext, 'Go MUST unseal Node token');
+  assert.equal(sealV1.unseal(goRes.goToken, { context }), plaintext, 'Node MUST unseal Go token');
+  assert.equal(goRes.blindIndexMatch, true, 'Blind index MUST match between Node & Go');
+  assert.equal(goRes.goVerifiedNodeHash, true, 'Go MUST verify Node hashSecret');
+  assert.equal(verifySecret(secret, goRes.goSecretHash), true, 'Node MUST verify Go hashSecret');
+  verifiedLanguages.push('Go');
+} else if (requireAll) {
+  throw new Error('Go runtime is required in CI (REQUIRE_ALL_LANGS=1).');
+}
+
+// 9. Cross-Language Verification: Node.js <-> Rust
+if (hasBinary('cargo')) {
+  const rustOut = execFileSync('cargo', ['run', '--quiet', '--example', 'cross_test'], {
+    cwd: path.join(repoRoot, 'packages', 'rust'),
+    input: sharedPayload,
+    encoding: 'utf8',
+  });
+  const rustRes = JSON.parse(rustOut);
+  assert.equal(rustRes.rustUnsealedNode, plaintext, 'Rust MUST unseal Node token');
+  assert.equal(sealV1.unseal(rustRes.rustToken, { context }), plaintext, 'Node MUST unseal Rust token');
+  assert.equal(rustRes.blindIndexMatch, true, 'Blind index MUST match between Node & Rust');
+  assert.equal(rustRes.rustVerifiedNodeHash, true, 'Rust MUST verify Node hashSecret');
+  assert.equal(verifySecret(secret, rustRes.rustSecretHash), true, 'Node MUST verify Rust hashSecret');
+  verifiedLanguages.push('Rust');
+} else if (requireAll) {
+  throw new Error('Rust/Cargo runtime is required in CI (REQUIRE_ALL_LANGS=1).');
+}
+
+// 10. Speed benchmark (1,000 seal + unseal ops)
 const t0 = performance.now();
 for (let i = 0; i < 1000; i++) {
   const t = sealV1.seal(plaintext, { context });
@@ -92,7 +159,7 @@ for (let i = 0; i < 1000; i++) {
 }
 const elapsedMs = (performance.now() - t0).toFixed(2);
 
-console.log('✅ ALL TESTS PASSED! (Node.js <-> PHP 100% wire-compatible)');
+console.log(`ALL TESTS PASSED! (${verifiedLanguages.join(' <-> ')} 100% wire-compatible)`);
 console.log(`   Sample Token : ${tokenA}`);
 console.log(`   Blind Index  : ${nodeBlindIndex}`);
 console.log(`   One-way Hash : ${nodeHash}`);

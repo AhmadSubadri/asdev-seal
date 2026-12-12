@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asdev-seal"
+version = "1.1.0"
+description = "Zero-knowledge authenticated encryption (HKDF-SHA256 + AES-256-GCM + AAD), UU PDP searchable blind indexing, and one-way secret hashing by ASDEV."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+  { name = "ASDEV (Ahmad Subadri)", email = "ahmadsubadri953@gmail.com" }
+]
+keywords = ["encryption", "aes-256-gcm", "hkdf", "blind-index", "uu-pdp", "cryptography", "asdev"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security :: Cryptography",
+]
+dependencies = [
+  "cryptography>=41.0.0",
+]
+
+[project.urls]
+Homepage = "https://as-dev.my.id"
+Repository = "https://github.com/AhmadSubadri/asdev-seal"
+Issues = "https://github.com/AhmadSubadri/asdev-seal/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]

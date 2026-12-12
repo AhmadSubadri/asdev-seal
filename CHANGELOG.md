@@ -1,8 +1,23 @@
 # Changelog
 
-All notable changes to **ASDEV Seal** (`@asdev/seal` & `asdev/seal`) are documented in this file.
+All notable changes to **ASDEV Seal** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
+
+## [1.1.0] - 2026-12-12
+
+### Highlights
+Expanded **ASDEV Seal** into a 5-language cross-compatible cryptography suite by adding official **Rust**, **Go**, and **Python** SDKs alongside JavaScript/TypeScript and PHP, all verified byte-for-byte compatible under `asdev.v1` and `asdev.h1`.
+
+### Added
+- **Rust SDK (`packages/rust`, `asdev-seal`):** Memory-safe Rust implementation with automatic RAM key zeroization (`zeroize`), `HKDF-SHA256`, `AES-256-GCM`, AAD context binding, blind indexing, key rotation, and `PBKDF2-HMAC-SHA512`.
+- **Go SDK (`packages/go`):** 100% zero-dependency Go 1.21+ implementation built purely on the Go standard library (`crypto/aes`, `crypto/cipher`, `crypto/hmac`, `crypto/sha256`, `crypto/sha512`).
+- **Python SDK (`packages/python`, `asdev-seal`):** Python 3.9+ implementation ready for FastAPI, Django, Flask, and AI/ML backends using PyCA `cryptography` (`AESGCM`) and stdlib `hashlib`.
+- **5-Language Cross-Compatibility CI:** Automated GitHub Actions workflow verifying encryption, decryption, blind indexing, and secret hashing across Node.js, PHP, Python, Go, and Rust on every push and release.
+
+### Improved
+- Automated npmjs publishing with `--provenance` support in `.github/workflows/release.yml` (runs automatically when `NPM_TOKEN` is configured).
+- Standardized all documentation and code comments to plain ASCII hyphens.
 
 ## [1.0.0] - 2026-12-12
 

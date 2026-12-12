@@ -30,6 +30,22 @@ jobs:
           extensions: openssl, mbstring
           coverage: none
 
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python cryptography dependency
+        run: python3 -m pip install --upgrade pip cryptography
+
+      - name: Setup Go 1.22
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
       - name: Build @asdev/seal (TypeScript)
         working-directory: packages/js
         run: |
@@ -39,7 +55,17 @@ jobs:
       - name: Lint asdev/seal (PHP)
         run: php -l packages/php/src/AsdevSeal.php
 
-      - name: Run Cross-Language Tests (Node.js <-> PHP)
+      - name: Unit Test asdev-seal (Go)
+        working-directory: packages/go
+        run: go test ./...
+
+      - name: Unit Test asdev-seal (Rust)
+        working-directory: packages/rust
+        run: cargo test
+
+      - name: Run 5-Language Cross-Compatibility Tests
+        env:
+          REQUIRE_ALL_LANGS: '1'
         run: node tests/cross-language.mjs
 
       - name: Extract Release Notes from CHANGELOG.md
@@ -56,7 +82,7 @@ jobs:
           ' CHANGELOG.md > release_notes.md
 
           if [ ! -s release_notes.md ]; then
-            echo "Release ${GITHUB_REF_NAME} of ASDEV Seal (@asdev/seal & asdev/seal)." > release_notes.md
+            echo "Release ${GITHUB_REF_NAME} of ASDEV Seal." > release_notes.md
           fi
           cat release_notes.md
 
