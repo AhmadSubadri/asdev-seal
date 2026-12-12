@@ -1,6 +1,6 @@
 {
   "name": "@asdev/seal",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Zero-knowledge, zero-dependency authenticated encryption (HKDF-SHA256 + AES-256-GCM + AAD), UU PDP searchable blind indexing, and one-way secret hashing by ASDEV.",
   "type": "module",
   "main": "./dist/index.js",

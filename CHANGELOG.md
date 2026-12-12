@@ -4,6 +4,14 @@ All notable changes to **ASDEV Seal** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2026-12-12
+
+### Fixed
+- **Rust SDK (`packages/rust`):** Disambiguated `KeyInit::new_from_slice` vs `Mac::new_from_slice`, used explicit byte slices for `ConstantTimeEq` and `Zeroizing`, and enabled default features on `pbkdf2` so all 5-language CI and cross-compatibility tests pass cleanly.
+
+### Improved
+- Added direct links to `CHANGELOG.md` and GitHub Releases in `README.md`.
+
 ## [1.1.0] - 2026-12-12
 
 ### Highlights
