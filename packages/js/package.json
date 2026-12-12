@@ -1,0 +1,53 @@
+{
+  "name": "@asdev/seal",
+  "version": "1.0.0",
+  "description": "Zero-knowledge, zero-dependency authenticated encryption (HKDF-SHA256 + AES-256-GCM + AAD), UU PDP searchable blind indexing, and one-way secret hashing by ASDEV.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "asdev-seal": "./bin/asdev-seal.mjs"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "node ../../tests/cross-language.mjs"
+  },
+  "keywords": [
+    "encryption",
+    "aes-256-gcm",
+    "hkdf",
+    "blind-index",
+    "uu-pdp",
+    "gdpr",
+    "zero-knowledge",
+    "security",
+    "asdev"
+  ],
+  "author": "ASDEV (Ahmad Subadri) <ahmadsubadri953@gmail.com>",
+  "homepage": "https://as-dev.my.id",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AhmadSubadri/asdev-seal.git",
+    "directory": "packages/js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

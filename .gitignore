@@ -1,0 +1,9 @@
+node_modules/
+vendor/
+.DS_Store
+*.log
+.env
+.env.*
+packages/js/dist/
+packages/js/package-lock.json
+composer.lock

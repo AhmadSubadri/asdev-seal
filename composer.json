@@ -1,0 +1,25 @@
+{
+  "name": "asdev/seal",
+  "description": "Zero-knowledge, zero-dependency authenticated encryption (HKDF-SHA256 + AES-256-GCM + AAD), UU PDP searchable blind indexing, and one-way secret hashing by ASDEV.",
+  "type": "library",
+  "license": "MIT",
+  "homepage": "https://as-dev.my.id",
+  "authors": [
+    {
+      "name": "ASDEV (Ahmad Subadri)",
+      "email": "ahmadsubadri953@gmail.com",
+      "homepage": "https://as-dev.my.id"
+    }
+  ],
+  "require": {
+    "php": ">=8.1",
+    "ext-openssl": "*",
+    "ext-hash": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Asdev\\Seal\\": "packages/php/src/"
+    }
+  },
+  "minimum-stability": "stable"
+}
