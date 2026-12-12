@@ -32,11 +32,11 @@ composer require asdev/seal
 ```php
 use Asdev\Seal\AsdevSeal;
 
-$seal = AsdevSeal::create([
-    'key' => env('ASDEV_SEAL_KEY'),
-    'keyId' => 'k2',
-    'previousKeys' => ['k1' => env('ASDEV_SEAL_KEY_OLD')],
-]);
+$seal = AsdevSeal::create(
+    key: env('ASDEV_SEAL_KEY'),
+    keyId: 'k2',
+    previousKeys: ['k1' => env('ASDEV_SEAL_KEY_OLD')],
+);
 
 $token = $seal->seal('3201012345670001', context: 'residents.nik:user_42');
 $nikIndex = $seal->blindIndex('3201012345670001', context: 'residents.nik');
