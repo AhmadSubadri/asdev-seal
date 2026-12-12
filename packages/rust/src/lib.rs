@@ -124,8 +124,8 @@ fn now_unix_seconds() -> i64 {
 /// formatted with the canonical `asdev_key_` prefix.
 pub fn generate_key() -> Result<String, SealError> {
     let mut raw = Zeroizing::new([0u8; 32]);
-    fill_random(raw.as_mut())?;
-    Ok(format!("{}{}", KEY_PREFIX, URL_SAFE_NO_PAD.encode(raw.as_ref())))
+    fill_random(&mut raw[..])?;
+    Ok(format!("{}{}", KEY_PREFIX, URL_SAFE_NO_PAD.encode(&raw[..])))
 }
 
 /// Validates and decodes a 32-byte master key from `asdev_key_...`,
@@ -191,14 +191,14 @@ pub fn hash_secret(secret: &str, iterations: Option<u32>) -> Result<String, Seal
     fill_random(&mut salt)?;
 
     let mut derived = Zeroizing::new([0u8; 32]);
-    pbkdf2_hmac::<Sha512>(secret.as_bytes(), &salt, safe_iter, derived.as_mut());
+    pbkdf2_hmac::<Sha512>(secret.as_bytes(), &salt, safe_iter, &mut derived[..]);
 
     Ok(format!(
         "{}.{}.{}.{}",
         HASH_PROTOCOL,
         safe_iter,
         URL_SAFE_NO_PAD.encode(salt),
-        URL_SAFE_NO_PAD.encode(derived.as_ref())
+        URL_SAFE_NO_PAD.encode(&derived[..])
     ))
 }
 
@@ -224,8 +224,8 @@ pub fn verify_secret(secret: &str, hashed: &str) -> bool {
     };
 
     let mut actual = Zeroizing::new([0u8; 32]);
-    pbkdf2_hmac::<Sha512>(secret.as_bytes(), &salt, iterations, actual.as_mut());
-    actual.as_ref().ct_eq(&expected).into()
+    pbkdf2_hmac::<Sha512>(secret.as_bytes(), &salt, iterations, &mut actual[..]);
+    (&actual[..]).ct_eq(&expected[..]).into()
 }
 
 pub struct AsdevSeal {
@@ -278,7 +278,7 @@ impl AsdevSeal {
         let hk = Hkdf::<Sha256>::new(Some(salt), master_key);
         let info = format!("{}:enc:{}", SEAL_PROTOCOL, key_id);
         let mut okm = Zeroizing::new([0u8; 32]);
-        hk.expand(info.as_bytes(), okm.as_mut())
+        hk.expand(info.as_bytes(), &mut okm[..])
             .expect("HKDF expand 32 bytes cannot fail");
         okm
     }
@@ -287,7 +287,7 @@ impl AsdevSeal {
         let hk = Hkdf::<Sha256>::new(None, master_key);
         let info = format!("{}:idx:{}", SEAL_PROTOCOL, context);
         let mut okm = Zeroizing::new([0u8; 32]);
-        hk.expand(info.as_bytes(), okm.as_mut())
+        hk.expand(info.as_bytes(), &mut okm[..])
             .expect("HKDF expand 32 bytes cannot fail");
         okm
     }
@@ -323,7 +323,7 @@ impl AsdevSeal {
         })
         .map_err(|e| SealError::InvalidPayload(e.to_string()))?;
 
-        let cipher = Aes256Gcm::new_from_slice(enc_key.as_ref())
+        let cipher = Aes256Gcm::new_from_slice(&enc_key[..])
             .map_err(|_| SealError::InvalidKey("Failed to initialize AES-256-GCM.".into()))?;
         let nonce = Nonce::from_slice(&iv);
 
@@ -398,7 +398,7 @@ impl AsdevSeal {
         combined.extend_from_slice(&ciphertext);
         combined.extend_from_slice(&tag);
 
-        let cipher = Aes256Gcm::new_from_slice(enc_key.as_ref())
+        let cipher = Aes256Gcm::new_from_slice(&enc_key[..])
             .map_err(|_| SealError::DecryptionFailed)?;
         let nonce = Nonce::from_slice(&iv);
 
@@ -439,7 +439,7 @@ impl AsdevSeal {
             .expect("active key must exist");
         let idx_key = Self::derive_index_key(active_key, options.context);
 
-        let mut mac = HmacSha256::new_from_slice(idx_key.as_ref())
+        let mut mac = HmacSha256::new_from_slice(&idx_key[..])
             .expect("HMAC accepts any key length");
         mac.update(prepared.as_bytes());
         let hex_digest = hex::encode(mac.finalize().into_bytes());

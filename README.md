@@ -7,7 +7,7 @@ Zero-knowledge, cross-language application-level encryption, UU PDP / GDPR searc
 - **Enterprise Cryptography** - `HKDF-SHA256` per-record key derivation, `AES-256-GCM` with `AAD` Context Binding, `HMAC-SHA256` Blind Index, and `PBKDF2-HMAC-SHA512` (600,000 iterations) one-way secret hashing.
 - **True Zero-Knowledge** - runs 100% locally in your own application. Even ASDEV cannot decrypt your data.
 
-See [SPEC.md](./SPEC.md) for the complete cryptographic protocol specification and [SECURITY.md](./SECURITY.md) for our security policy.
+See [SPEC.md](./SPEC.md) for the cryptographic protocol specification, [CHANGELOG.md](./CHANGELOG.md) (or [GitHub Releases](https://github.com/AhmadSubadri/asdev-seal/releases)) for detailed version release notes, and [SECURITY.md](./SECURITY.md) for our security policy.
 
 ---
 
