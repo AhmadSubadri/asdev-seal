@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "asdev-seal"
-version = "1.1.2"
-description = "Zero-knowledge authenticated encryption (HKDF-SHA256 + AES-256-GCM + AAD), UU PDP searchable blind indexing, and one-way secret hashing by ASDEV."
+version = "1.1.3"
+description = "Zero-knowledge authenticated encryption (HKDF-SHA256 + AES-256-GCM + AAD), UU PDP searchable blind indexing, and one-way secret hashing for PHP, JS/TS, Rust, Go & Python by ASDEV."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"

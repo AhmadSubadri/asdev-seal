@@ -4,6 +4,11 @@ All notable changes to **ASDEV Seal** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.1.3] - 2026-12-13
+
+### Improved
+- Updated package metadata descriptions across `composer.json`, `package.json`, `Cargo.toml`, and `pyproject.toml` to highlight 5-language support (PHP, JS/TS, Rust, Go & Python) directly on Packagist, npmjs, crates.io, and PyPI.
+
 ## [1.1.2] - 2026-12-12
 
 ### Changed
